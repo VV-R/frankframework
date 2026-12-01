@@ -18,6 +18,7 @@ package org.frankframework.pipes;
 
 import org.apache.camel.Exchange;
 
+import org.frankframework.CamelUtils;
 import org.frankframework.configuration.ConfigurationException;
 import org.frankframework.core.PipeLineSession;
 import org.frankframework.core.PipeRunException;
@@ -44,7 +45,11 @@ public class CamelEndpointPipe extends AbstractCamelPipe {
 
 			setupExchangeInMessage(exchange, message);
 
+			copyParamsToExchange(message, session, exchange);
+
 			Exchange responseExchange = producerTemplate.send(endpoint, exchange);
+
+			CamelUtils.copyExchangeVariablesToSession(responseExchange, session);
 
 			return new PipeRunResult(
 				getSuccessForward(), convertResponseExchangeToFrankMessage(responseExchange)

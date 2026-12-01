@@ -39,8 +39,11 @@ import org.frankframework.CamelUtils;
 import org.frankframework.configuration.AdapterAware;
 import org.frankframework.configuration.ConfigurationException;
 import org.frankframework.core.Adapter;
+import org.frankframework.core.ParameterException;
 import org.frankframework.core.PipeLineSession;
 import org.frankframework.core.PipeRunException;
+import org.frankframework.parameters.ParameterList;
+import org.frankframework.parameters.ParameterValue;
 import org.frankframework.stream.Message;
 
 
@@ -67,6 +70,16 @@ public abstract class AbstractCamelPipe extends FixedForwardPipe implements Adap
 			configureRoutes();
 		} catch (Exception e) {
 			throw new ConfigurationException(e);
+		}
+	}
+
+	public void copyParamsToExchange(Message message, PipeLineSession session, Exchange exchange) throws ParameterException {
+		ParameterList parameterList = getParameterList();
+
+		Map<String, Object> variables = exchange.getVariables();
+
+		for (ParameterValue param : parameterList.getValues(message, session)) {
+			variables.put(CamelUtils.SESSION_KEY_VARIABLE_PREFIX + param.getName(), param.getValue());
 		}
 	}
 
