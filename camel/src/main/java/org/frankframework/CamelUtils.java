@@ -151,7 +151,7 @@ public class CamelUtils {
 				.entrySet()
 				.stream()
 				.filter((Map.Entry<String, Object> e) -> e.getKey().startsWith(SESSION_KEY_VARIABLE_PREFIX))
-				.collect(Collectors.toMap((Map.Entry<String, Object> e) -> StringHelper.after(e.getKey() ,SESSION_KEY_VARIABLE_PREFIX), Map.Entry::getValue))
+				.collect(Collectors.toMap((Map.Entry<String, Object> e) -> StringHelper.after(e.getKey(), SESSION_KEY_VARIABLE_PREFIX), Map.Entry::getValue))
 		);
 	}
 }
