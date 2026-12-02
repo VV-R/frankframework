@@ -48,6 +48,8 @@ public class FrankProducer extends DefaultProducer {
 		// This is the only way to set the message context at the moment.
 		frankMsg.getContext().putAll((Map<String, Serializable>)(Map)exchange.getMessage().getHeaders());
 
+		CamelUtils.copyExchangeVariablesToSession(exchange, session);
+
 		Message msg = camelListener.processMessage(frankMsg, session);
 		org.apache.camel.Message outMsg = exchange.getMessage();
 		CamelUtils.convertFrankMessageToCamelMessage(msg, outMsg);

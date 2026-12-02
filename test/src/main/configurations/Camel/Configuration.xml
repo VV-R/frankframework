@@ -97,5 +97,23 @@
 			<EchoPipe name="respPipe" getInputFromFixedValue="Here is your response!"/>
 		</Pipeline>
 	</Adapter>
+	<Adapter name="TestParamsAndSessionKeys">
+		<Receiver name="testReceiver">
+			<ApiListener name="testListener" uriPattern="camel-param" allowAllParams="false" />
+		</Receiver>
+		<Pipeline>
+			<Pipe
+				name="camel-pipe" className="org.frankframework.pipes.CamelPipe"
+				routesSource="camelRoutes.xml"
+				endpointName="params"
+			>
+				<Param name="A" value="Hello A!"/>
+			</Pipe>
+
+			<ReplacerPipe name="echo-pipe" getInputFromFixedValue="?{A}">
+				<Param name="A" sessionKey="camel.A"/>
+			</ReplacerPipe>
+		</Pipeline>
+	</Adapter>
 </Configuration>
 

@@ -21,4 +21,10 @@
 		<to uri="docker://info?host=/var/run/docker.sock"/>
 		<to uri="log:info"/>
 	</route>
+	<route id="frank-params">
+		<from uri="frank:params"/>
+		<setBody>
+			<variable>frank-A</variable>
+		</setBody>
+	</route>
 </routes>

@@ -17,13 +17,11 @@ package org.frankframework.pipes;
 
 import org.apache.camel.Exchange;
 
-import org.frankframework.core.ParameterException;
+import org.frankframework.CamelUtils;
 import org.frankframework.configuration.ConfigurationException;
 import org.frankframework.core.PipeLineSession;
 import org.frankframework.core.PipeRunException;
 import org.frankframework.core.PipeRunResult;
-import org.frankframework.parameters.ParameterList;
-import org.frankframework.parameters.ParameterValue;
 import org.frankframework.stream.Message;
 import org.frankframework.support.FrankComponent;
 import org.frankframework.support.FrankConsumer;
@@ -43,14 +41,6 @@ public class CamelPipe extends AbstractCamelPipe {
 		endpoint = camelContext.getEndpoint("frank:" + endpointName);
 	}
 
-	private void copyParamsToExchange(Message message, PipeLineSession session, Exchange exchange) throws ParameterException {
-		ParameterList parameterList = getParameterList();
-
-		for (ParameterValue param : parameterList.getValues(message, session)) {
-			exchange.setVariable(param.getName(), param.getValue());
-		}
-	}
-
 	@Override
 	public PipeRunResult doPipe(Message message, PipeLineSession session) throws PipeRunException {
 		try {
@@ -66,6 +56,8 @@ public class CamelPipe extends AbstractCamelPipe {
 			FrankComponent component = camelContext.getComponent("frank", FrankComponent.class);
 			FrankConsumer consumer = component.getConsumer(endpointName);
 			consumer.getProcessor().process(exchange);
+
+			CamelUtils.copyExchangeVariablesToSession(exchange, session);
 
 			return new PipeRunResult(
 				getSuccessForward(), convertResponseExchangeToFrankMessage(exchange)
