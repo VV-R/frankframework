@@ -45,7 +45,11 @@ public class CamelEndpointPipe extends AbstractCamelPipe {
 
 			setupExchangeInMessage(exchange, message);
 
+			CamelUtils.copyParamsToExchange(getParameterList(), message, session, exchange);
+
 			Exchange responseExchange = producerTemplate.send(endpoint, exchange);
+
+			CamelUtils.copyExchangeVariablesToSession(responseExchange, session);
 
 			return new PipeRunResult(
 				getSuccessForward(), CamelUtils.frankMessageFromCamelExchange(responseExchange)

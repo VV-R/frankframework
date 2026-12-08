@@ -27,8 +27,14 @@ import org.apache.camel.spring.SpringCamelContext;
 
 import org.apache.camel.support.ResourceSupport;
 
+import org.apache.camel.util.StringHelper;
+
 import org.frankframework.core.Adapter;
+import org.frankframework.core.ParameterException;
+import org.frankframework.core.PipeLineSession;
 import org.frankframework.lifecycle.LifecycleException;
+import org.frankframework.parameters.ParameterList;
+import org.frankframework.parameters.ParameterValue;
 import org.frankframework.stream.Message;
 import org.frankframework.support.FrankComponent;
 import org.frankframework.util.SpringUtils;
@@ -40,12 +46,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.Serializable;
 import java.net.URL;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.HashMap;
 import java.util.Map;
 
 @UtilityClass
 public class CamelUtils {
+	public final static String SESSION_KEY_VARIABLE_PREFIX = "frank-";
+
 	/**
 	 * Maybe a factory pattern can be used for this in the future,
 	 * but at the moment it is not straightforward to register a
@@ -134,6 +143,29 @@ public class CamelUtils {
 
 	private static Map<String, Object> serializeMap(Map<String, Serializable> input) {
 		return new HashMap<>(input);
+	}
+
+	public static void copyExchangeVariablesToSession(Exchange exchange, PipeLineSession session) {
+		session.put("camel", exchange
+				.getVariables()
+				.entrySet()
+				.stream()
+				.filter((Map.Entry<String, Object> e) -> e.getKey().startsWith(SESSION_KEY_VARIABLE_PREFIX))
+				.collect(Collectors.toMap((Map.Entry<String, Object> e) -> StringHelper.after(e.getKey(), SESSION_KEY_VARIABLE_PREFIX), Map.Entry::getValue))
+		);
+	}
+
+	public static void copyParamsToExchange(
+		ParameterList parameterList,
+		Message message,
+		PipeLineSession session,
+		Exchange exchange
+	) throws ParameterException {
+		Map<String, Object> variables = exchange.getVariables();
+
+		for (ParameterValue param : parameterList.getValues(message, session)) {
+			variables.put(CamelUtils.SESSION_KEY_VARIABLE_PREFIX + param.getName(), param.getValue());
+		}
 	}
 
 	public static Message frankMessageFromCamelExchange(Exchange exchange) {

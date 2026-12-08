@@ -46,6 +46,8 @@ public class FrankProducer extends DefaultProducer {
 
 		Message frankMsg = CamelUtils.frankMessageFromCamelExchange(exchange);
 
+		CamelUtils.copyExchangeVariablesToSession(exchange, session);
+
 		Message msg = camelListener.processMessage(frankMsg, session);
 		org.apache.camel.Message outMsg = exchange.getMessage();
 		CamelUtils.convertFrankMessageToCamelMessage(msg, outMsg);

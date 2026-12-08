@@ -39,8 +39,11 @@ import org.frankframework.CamelUtils;
 import org.frankframework.configuration.AdapterAware;
 import org.frankframework.configuration.ConfigurationException;
 import org.frankframework.core.Adapter;
+import org.frankframework.core.ParameterException;
 import org.frankframework.core.PipeLineSession;
 import org.frankframework.core.PipeRunException;
+import org.frankframework.parameters.ParameterList;
+import org.frankframework.parameters.ParameterValue;
 import org.frankframework.stream.Message;
 
 
@@ -70,7 +73,7 @@ public abstract class AbstractCamelPipe extends FixedForwardPipe implements Adap
 		}
 	}
 
-	private Resource getRouteBuilderResource() throws Exception {
+	private Resource getRouteBuilderResource() {
 		URL url = org.frankframework.util.ClassLoaderUtils.getResourceURL(routesSource);
 
 		return new ResourceSupport("jar", url.getFile()) {
