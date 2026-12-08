@@ -155,7 +155,6 @@ public class CamelUtils {
 		);
 	}
 
-
 	public static void copyParamsToExchange(
 		ParameterList parameterList,
 		Message message,
@@ -167,5 +166,16 @@ public class CamelUtils {
 		for (ParameterValue param : parameterList.getValues(message, session)) {
 			variables.put(CamelUtils.SESSION_KEY_VARIABLE_PREFIX + param.getName(), param.getValue());
 		}
+	}
+
+	public static Message frankMessageFromCamelExchange(Exchange exchange) {
+//		ExchangeHelper.extractResultBody may be useful
+
+		Message frankMsg = Message.asMessage(exchange.getMessage().getBody());
+
+		// Directly casting getHeaders() to Serializable throws ClassCastException
+		frankMsg.getContext().put("camel", new HashMap<>(exchange.getMessage().getHeaders()));
+
+		return frankMsg;
 	}
 }

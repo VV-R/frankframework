@@ -60,7 +60,7 @@ public class CamelPipe extends AbstractCamelPipe {
 			CamelUtils.copyExchangeVariablesToSession(exchange, session);
 
 			return new PipeRunResult(
-				getSuccessForward(), convertResponseExchangeToFrankMessage(exchange)
+				getSuccessForward(), CamelUtils.frankMessageFromCamelExchange(exchange)
 			);
 		} catch (Exception e) {
 			throw new PipeRunException(this, "something went wrong relaying message to Camel", e);
