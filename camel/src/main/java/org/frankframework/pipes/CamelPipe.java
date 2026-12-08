@@ -49,7 +49,7 @@ public class CamelPipe extends AbstractCamelPipe {
 
 			setupExchangeInMessage(exchange, message);
 
-			copyParamsToExchange(message, session, exchange);
+			CamelUtils.copyParamsToExchange(getParameterList(), message, session, exchange);
 
 //			Exchange responseExchange = producerTemplate.send(endpoint, exchange);
 

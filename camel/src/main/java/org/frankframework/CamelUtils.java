@@ -154,4 +154,18 @@ public class CamelUtils {
 				.collect(Collectors.toMap((Map.Entry<String, Object> e) -> StringHelper.after(e.getKey(), SESSION_KEY_VARIABLE_PREFIX), Map.Entry::getValue))
 		);
 	}
+
+
+	public static void copyParamsToExchange(
+		ParameterList parameterList,
+		Message message,
+		PipeLineSession session,
+		Exchange exchange
+	) throws ParameterException {
+		Map<String, Object> variables = exchange.getVariables();
+
+		for (ParameterValue param : parameterList.getValues(message, session)) {
+			variables.put(CamelUtils.SESSION_KEY_VARIABLE_PREFIX + param.getName(), param.getValue());
+		}
+	}
 }

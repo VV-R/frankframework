@@ -73,16 +73,6 @@ public abstract class AbstractCamelPipe extends FixedForwardPipe implements Adap
 		}
 	}
 
-	public void copyParamsToExchange(Message message, PipeLineSession session, Exchange exchange) throws ParameterException {
-		ParameterList parameterList = getParameterList();
-
-		Map<String, Object> variables = exchange.getVariables();
-
-		for (ParameterValue param : parameterList.getValues(message, session)) {
-			variables.put(CamelUtils.SESSION_KEY_VARIABLE_PREFIX + param.getName(), param.getValue());
-		}
-	}
-
 	private Resource getRouteBuilderResource() {
 		URL url = org.frankframework.util.ClassLoaderUtils.getResourceURL(routesSource);
 
