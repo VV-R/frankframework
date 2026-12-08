@@ -83,7 +83,7 @@ public abstract class AbstractCamelPipe extends FixedForwardPipe implements Adap
 		}
 	}
 
-	private Resource getRouteBuilderResource() throws Exception {
+	private Resource getRouteBuilderResource() {
 		URL url = org.frankframework.util.ClassLoaderUtils.getResourceURL(routesSource);
 
 		return new ResourceSupport("jar", url.getFile()) {
