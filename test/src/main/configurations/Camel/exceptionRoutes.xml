@@ -1,0 +1,6 @@
+<routes>
+	<route id="exceptionRoute">
+		<from uri="frank:exception-route"/>
+		<throwException exceptionType="java.lang.Exception" message="On purpose!"/>
+	</route>
+</routes>
