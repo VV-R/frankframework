@@ -57,6 +57,8 @@ public class CamelPipe extends AbstractCamelPipe {
 			FrankConsumer consumer = component.getConsumer(endpointName);
 			consumer.getProcessor().process(exchange);
 
+			checkIfExchangeFailed(exchange);
+
 			CamelUtils.copyExchangeVariablesToSession(exchange, session);
 
 			return new PipeRunResult(
