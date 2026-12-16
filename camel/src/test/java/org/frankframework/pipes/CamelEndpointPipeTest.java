@@ -1,6 +1,9 @@
 package org.frankframework.pipes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 import java.io.Serializable;
 import java.util.HashMap;
@@ -18,6 +21,8 @@ import org.frankframework.CamelUtils;
 import org.frankframework.core.PipeLineSession;
 import org.frankframework.parameters.Parameter;
 import org.frankframework.stream.Message;
+
+import org.mockito.ArgumentCaptor;
 
 public class CamelEndpointPipeTest extends PipeTestBase<CamelEndpointPipe> {
 
@@ -59,7 +64,8 @@ public class CamelEndpointPipeTest extends PipeTestBase<CamelEndpointPipe> {
 
 	@Test
 	public void testCallsEndpoint() throws Exception {
-		var processor = new TestProcessor();
+		var processor = mock(Processor.class);
+		ArgumentCaptor<Exchange> argumentCaptor = ArgumentCaptor.forClass(Exchange.class);
 		RouteBuilder routeBuilder = createRouteBuilder(processor);
 		SpringCamelContext camelContext = setupCamelContext(routeBuilder);
 
@@ -70,11 +76,17 @@ public class CamelEndpointPipeTest extends PipeTestBase<CamelEndpointPipe> {
 		pipe.configure();
 		pipe.start();
 
-		session.put(PipeLineSession.MESSAGE_ID_KEY, "1");
+		final String messageId = "1";
 
-		doPipe(Message.nullMessage());
+		session.put(PipeLineSession.MESSAGE_ID_KEY, messageId);
 
-		assertEquals(1, processor.getCount());
+		final String inputBody = "INPUT";
+
+		doPipe(Message.asMessage(inputBody));
+
+		verify(processor, times(1)).process(argumentCaptor.capture());
+		assertEquals(inputBody, argumentCaptor.getValue().getMessage().getBody());
+		assertEquals(messageId, argumentCaptor.getValue().getExchangeId());
 	}
 
 	@Test
