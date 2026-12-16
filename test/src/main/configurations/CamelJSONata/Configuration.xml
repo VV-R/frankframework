@@ -1,0 +1,22 @@
+<Configuration
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="https://schemas.frankframework.org/FrankConfig.xsd"
+	active="true"
+>
+	<Adapter name="CamelJSONataDemo">
+		<Receiver>
+			<ApiListener
+				uriPattern="json-in"
+				methods="put,post"
+			/>
+		</Receiver>
+		<Pipeline>
+			<Pipe
+				name="camel-pipe"
+				className="org.frankframework.pipes.CamelPipe"
+				routesSource="camelRoutes.xml"
+				endpointName="frank"
+			/>
+		</Pipeline>
+	</Adapter>
+</Configuration>

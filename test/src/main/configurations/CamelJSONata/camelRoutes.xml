@@ -1,0 +1,6 @@
+<routes>
+	<route id="json">
+		<from uri="frank:frank"/>
+		<to uri="jsonata:jsonataspec.spec?outputType=JsonString&amp;inputType=JsonString"/>
+	</route>
+</routes>
