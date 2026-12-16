@@ -138,7 +138,8 @@ public class CamelUtils {
 		org.apache.camel.Message camelMsg
 	) throws IOException {
 		camelMsg.setHeaders(serializeMap(frankMsg.getContext().getAll()));
-		camelMsg.setBody(frankMsg.asString());
+		// any kind of thing could be routed to Camel, so use the raw message content as is
+		camelMsg.setBody(frankMsg.asObject());
 	}
 
 	private static Map<String, Object> serializeMap(Map<String, Serializable> input) {
