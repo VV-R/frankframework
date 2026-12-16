@@ -56,6 +56,18 @@
 			/>
 		</Pipeline>
 	</Adapter>
+	<Adapter>
+		<Receiver name="exceptionReceiver">
+			<ApiListener name="exceptionListener" uriPattern="camel-exception" />
+		</Receiver>
+		<Pipeline>
+			<Pipe
+				name="camel-pipe" className="org.frankframework.pipes.CamelPipe"
+				routesSource="exceptionRoutes.xml"
+				endpointName="exception-route"
+			/>
+		</Pipeline>
+	</Adapter>
 	<Adapter name="TestCamelListener">
 		<Receiver name="testReceiver">
 			<Listener className="org.frankframework.listeners.CamelListener" routesSource="camelListenerRoutes.xml" name="camelListenerOne"/>

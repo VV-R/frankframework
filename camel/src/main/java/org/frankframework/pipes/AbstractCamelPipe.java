@@ -124,6 +124,16 @@ public abstract class AbstractCamelPipe extends FixedForwardPipe implements Adap
 		CamelUtils.convertFrankMessageToCamelMessage(message, exchange.getIn());
 	}
 
+	protected void checkIfExchangeFailed(Exchange exchange) throws PipeRunException {
+		if (exchange.isFailed()) {
+			throw new PipeRunException(
+				this,
+				"something went wrong while executing Camel route",
+				exchange.getException()
+			);
+		}
+	}
+
 	@Override
 	public void start() {
 		super.start();
