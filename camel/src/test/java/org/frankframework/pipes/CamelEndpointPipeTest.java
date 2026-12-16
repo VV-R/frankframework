@@ -12,10 +12,7 @@ import org.apache.camel.Exchange;
 import org.apache.camel.Processor;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.spring.SpringCamelContext;
-import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.Test;
-
-import lombok.Getter;
 
 import org.frankframework.CamelUtils;
 import org.frankframework.core.PipeLineSession;
@@ -42,15 +39,6 @@ public class CamelEndpointPipeTest extends PipeTestBase<CamelEndpointPipe> {
 
 		return camelContext;
 	}
-
-	static class TestProcessor implements Processor {
-		@Getter
-		private int count = 0;
-
-		public void process(@NonNull Exchange exchange) throws Exception {
-			count++;
-		}
-	};
 
 	private RouteBuilder createRouteBuilder(Processor processor) {
 		return new RouteBuilder() {
@@ -91,7 +79,8 @@ public class CamelEndpointPipeTest extends PipeTestBase<CamelEndpointPipe> {
 
 	@Test
 	public void testParamsBecomeSessionKeys() throws Exception {
-		var processor = new TestProcessor();
+		var processor = mock(Processor.class);
+
 		RouteBuilder routeBuilder = createRouteBuilder(processor);
 		SpringCamelContext camelContext = setupCamelContext(routeBuilder);
 
@@ -110,7 +99,7 @@ public class CamelEndpointPipeTest extends PipeTestBase<CamelEndpointPipe> {
 
 		pipe.doPipe(message, session);
 
-		String result = ((Message)((HashMap<String, Serializable>)session.get("camel")).get("name")).getValueAsType();
+		String result = ((Message)(session.get("camel.name"))).getValueAsType();
 
 		assertEquals("VALUE", result);
 	}
